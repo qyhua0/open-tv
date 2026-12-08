@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 功能描述：顶部提示条背景　作者：zhenhua　日期：2026-11-22 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#0D2A33" />
+        </shape>
+    </item>
+    <item android:gravity="center">
+        <shape android:shape="rectangle">
+            <solid android:color="#FF26C6DA" />
+            <size android:width="120dp" android:height="4dp" />
+        </shape>
+    </item>
+</layer-list>

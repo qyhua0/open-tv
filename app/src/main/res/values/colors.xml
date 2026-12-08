@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 功能描述：全局颜色定义　作者：zhenhua　日期：2026-11-22 -->
+<resources>
+    <color name="bg">#FF05080F</color>
+    <color name="panel">#F20D1622</color>
+    <color name="panel_item">#0CFFFFFF</color>
+    <color name="accent">#FF22D3EE</color>
+    <color name="accent2">#FF6D8BFF</color>
+    <color name="accent_dim">#2E22D3EE</color>
+    <color name="text_primary">#FFF2F5F7</color>
+    <color name="text_secondary">#99AAB4BD</color>
+    <color name="danger">#FFFF6E6E</color>
+    <color name="star">#FFFFC107</color>
+</resources>

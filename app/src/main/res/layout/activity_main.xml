@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 功能描述：播放主界面布局：播放器表面/频道面板/底部信息条/退出弹窗　作者：zhenhua　日期：2026-11-22 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:focusable="true"
+    android:focusableInTouchMode="true">
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:use_controller="false"
+        app:resize_mode="fit" />
+
+    <!-- 换台信息条（底部，大字号） -->
+    <LinearLayout
+        android:id="@+id/infoBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="28dp"
+        android:background="@drawable/panel_bg"
+        android:orientation="horizontal"
+        android:paddingHorizontal="26dp"
+        android:paddingVertical="16dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvChannelNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="72dp"
+                android:textColor="@color/accent"
+                android:textSize="46sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvChannelPos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="76dp"
+            android:layout_marginHorizontal="22dp"
+            android:background="#5522D3EE" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvChannelName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="27sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSourceName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="☰ 更多功能　　OK 频道列表　　↑↓ 换台　　数字键 直接选台"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 频道号输入 -->
+    <TextView
+        android:id="@+id/numberOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="24dp"
+        android:background="@drawable/panel_bg"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="6dp"
+        android:textColor="@color/accent"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- 中央提示 -->
+    <TextView
+        android:id="@+id/centerHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/panel_bg"
+        android:paddingHorizontal="28dp"
+        android:paddingVertical="16dp"
+        android:textColor="@color/text_primary"
+        android:textSize="20sp"
+        android:visibility="gone" />
+
+    <!-- 退出确认弹窗 -->
+    <LinearLayout
+        android:id="@+id/exitDialog"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#A6000000"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/dialog_bg"
+            android:minWidth="440dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="36dp"
+            android:paddingTop="30dp"
+            android:paddingBottom="26dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="确定退出应用吗？"
+                android:textColor="@color/text_primary"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnExitOk"
+                    android:layout_width="160dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="18dp"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:text="退出"
+                    android:textColor="@color/item_text"
+                    android:textSize="17sp" />
+
+                <Button
+                    android:id="@+id/btnExitCancel"
+                    android:layout_width="160dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:text="取消"
+                    android:textColor="@color/item_text"
+                    android:textSize="17sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 频道面板 -->
+    <LinearLayout
+        android:id="@+id/channelPanel"
+        android:layout_width="660dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@drawable/panel_right"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        android:visibility="gone">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/groupList"
+            android:layout_width="190dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="10dp"
+            android:nextFocusUp="@+id/btnFav" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnFav"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/btn_bg"
+                    android:text="收藏当前"
+                    android:textColor="@color/item_text"
+                    android:textSize="15sp"
+                    android:focusable="true"
+                    android:nextFocusDown="@+id/groupList" />
+
+                <Button
+                    android:id="@+id/btnRefresh"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/btn_bg"
+                    android:text="刷新源"
+                    android:textColor="@color/item_text"
+                    android:textSize="15sp"
+                    android:focusable="true" />
+
+                <Button
+                    android:id="@+id/btnSources"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="48dp"
+                    android:background="@drawable/btn_bg"
+                    android:text="源管理"
+                    android:nextFocusDown="@+id/channelList"
+                    android:textColor="@color/item_text"
+                    android:textSize="15sp"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/channelList"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
