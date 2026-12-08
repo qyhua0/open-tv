@@ -11,6 +11,15 @@
 - **多订阅管理**：添加 / 切换 / 逐个刷新 / 删除，本地缓存频道列表，断网可看
 - 低配兼容：minSdk 21（Android 5），无 leanback 依赖也能装普通手机/老盒子
 
+## 下载
+
+最新版本 APK（debug 签名，自用安装即可）：
+
+- GitHub Release：<https://github.com/qyhua0/open-tv/releases>
+- 国内加速镜像：`https://get.modelx.top/opentv-v0.1.0.apk`
+
+电视/盒子安装：U 盘拷 APK 直接安装，或 `adb install opentv-v0.1.0.apk`。
+
 ## 构建
 
 ```bash
